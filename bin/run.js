@@ -63,6 +63,8 @@ export const run = async (paths, overrides = {}) => {
     return foundPlaces ? EXIT_FOUND_PLACES : EXIT_OK;
 };
 
+const MAX_NAME_TOKENS = 16;
+
 const createGenerateOnce = ({loadSession}) => async ({contextLines, arrowSource, method}) => {
     const session = await loadSession();
     const prompt = buildPrompt({
@@ -71,7 +73,11 @@ const createGenerateOnce = ({loadSession}) => async ({contextLines, arrowSource,
         method,
     });
     
-    const name = await session.prompt(prompt);
+    const reply = await session.prompt(prompt, {
+        maxTokens: MAX_NAME_TOKENS,
+    });
+    
+    const name = reply.trim();
     
     return {
         name,
