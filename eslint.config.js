@@ -7,7 +7,6 @@ export default defineConfig([
             '**/fixture',
             '**/*.json',
             'coverage/**',
-            'lib/walk-files-tree/**',
         ],
     },
 ]);

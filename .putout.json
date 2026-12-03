@@ -1,8 +1,7 @@
 {
     "ignore": [
         "**/fixture/**",
-        "*.md",
-        "lib/walk-files-tree/**"
+        "*.md"
     ],
     "rules": {
         "putout": "on",

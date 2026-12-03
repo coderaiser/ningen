@@ -8,7 +8,6 @@
         "**/fixture/**",
         ".*.*",
         "bin/ningen.js",
-        "lib/walk-files-tree/**",
         "test",
         "example",
         "coverage"
