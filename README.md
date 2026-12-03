@@ -1,0 +1,93 @@
+# ningen (人間)
+
+`ningen` finds an inline arrow function passed to an array method. It asks a local LLM to name the arrow. It then reports the name, or extracts the arrow into a named `const` and fixes the call site.
+
+`ningen` is a [putout](https://github.com/coderaiser/putout) plugin pack. It runs on your own computer. It sends no code to a remote server. The model file stays on your disk after the first run.
+
+## The problem
+
+An inline arrow function inside `filter`, `map`, `find`, and similar calls has no name. A reader must read its body to know what it does.
+
+```js
+const kept = items.filter((x) => x > 0);
+```
+
+`ningen` extracts the arrow and gives it a name:
+
+```js
+const isPositive = (x) => x > 0;
+const kept = items.filter(isPositive);
+```
+
+## Install
+
+```
+npm i ningen -g
+```
+
+The first run downloads a small local model (`Qwen2.5-Coder-1.5B-Instruct`, about 1 GB). The download runs once. `ningen` caches the model file for every later run.
+
+## Use
+
+Report mode prints every place `ningen` finds. It changes no file.
+
+```
+ningen src
+```
+
+Fix mode extracts each arrow and rewrites the file in place.
+
+```
+ningen src --fix
+```
+
+Pass one file, one directory, or several paths. `ningen` walks a directory for every `.js`, `.jsx`, `.ts`, and `.tsx` file inside it, test files included.
+
+## Supported methods
+
+`ningen` looks inside a call to one of these methods:
+
+- `filter`
+- `map`
+- `find`
+- `findIndex`
+- `some`
+- `every`
+- `flatMap`
+- `forEach`
+
+## How ningen names an arrow
+
+`ningen` tries one mechanical rule first. When the arrow returns a tuple built only from its own parameters, in the same order, `ningen` builds the name itself, with no call to the model:
+
+```js
+const matches = items.map(({id, pid}) => [id, pid]);
+```
+
+becomes:
+
+```js
+const createIdPidTuple = ({id, pid}) => [id, pid];
+const matches = items.map(createIdPidTuple);
+```
+
+For every other arrow, `ningen` sends the call's context and the arrow's own source to the local model, and asks for one name. `ningen` checks the proposed name against every name already in scope. When the name is taken, `ningen` asks the model again, up to three times per arrow, before it gives up on that one place.
+
+## Exit code
+
+- `0`: fix mode always exits `0`. Report mode exits `0` when it finds no place to report.
+- `1`: report mode exits `1` when it finds at least one place.
+
+## Development
+
+```
+bun i
+npm test
+npm run coverage
+```
+
+`npm test` runs the unit tests, then `putout`'s own lint, then `eslint`. `npm run coverage` runs the unit tests under `c8` and checks for 100% coverage on statements, branches, functions, and lines.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

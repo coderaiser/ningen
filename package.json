@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "A putout plugin pack that names and extracts inline arrow functions passed to array methods, using a local LLM",
   "main": "lib/ningen.js",
+  "exports": {
+    ".": "./lib/ningen.js"
+  },
   "bin": {
     "ningen": "bin/ningen.js"
   },
@@ -22,15 +25,32 @@
     "fix:lint": "putout --fix . && eslint --fix .",
     "lint": "putout . && eslint ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coderaiser/ningen.git"
+  },
+  "keywords": [
+    "putout",
+    "putout-plugin",
+    "llm",
+    "codemod",
+    "naming",
+    "refactor",
+    "arrow-function",
+    "array-method"
+  ],
+  "author": "coderaiser <mnemonic.enemy@gmail.com> (http://coderaiser.github.io/)",
+  "bugs": {
+    "url": "https://github.com/coderaiser/ningen/issues"
+  },
+  "homepage": "https://github.com/coderaiser/ningen",
+  "license": "MIT",
   "devDependencies": {
     "@putout/test": "^15.10.1",
+    "c8": "^12.0.0",
     "eslint": "^10.16.0",
     "eslint-plugin-putout": "^31.5.0",
     "redrun": "^13.0.4",
-    "superc8": "^12.7.0",
     "supertape": "^13.6.2"
   },
   "dependencies": {

@@ -9,4 +9,4 @@ test
 fixture
 coverage
 examples
-cli-smoke
+lib/walk-files-tree
