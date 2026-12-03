@@ -1,0 +1,21 @@
+{
+    "checkCoverage": true,
+    "all": true,
+    "exclude": [
+        "**/*.spec.*",
+        "**/*.config.*",
+        "**/*-fixture",
+        "**/*-fixture/**",
+        "**/fixture",
+        "**/fixture/**",
+        ".*.*",
+        "bin/ningen.js",
+        "test",
+        "example",
+        "coverage"
+    ],
+    "branches": 100,
+    "lines": 100,
+    "functions": 100,
+    "statements": 100
+}

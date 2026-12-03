@@ -1,0 +1,15 @@
+{
+    "ignore": [
+        "**/*-fixture/**",
+        "**/fixture/**"
+    ],
+    "rules": {
+        "putout": "on",
+        "putout/check-replace-code": "off",
+        "putout/declare": "off",
+        "putout/declare-template-variables": "on",
+        "putout/declare-path-variable": "on",
+        "putout/apply-lowercase-to-node-builders": "off",
+        "optional-chaining/convert-logical-to-optional": "off"
+    }
+}

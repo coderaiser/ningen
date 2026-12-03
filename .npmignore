@@ -1,0 +1,12 @@
+*.spec.*
+*.config.*
+*.log
+*.lock
+
+.*
+
+test
+fixture
+coverage
+examples
+cli-smoke

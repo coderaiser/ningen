@@ -1,0 +1,13 @@
+*.swp
+*.log
+*.lock
+
+.*.swp
+.idea
+.nyc_output
+
+package-lock.json
+
+node_modules
+coverage
+models
