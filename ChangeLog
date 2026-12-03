@@ -1,0 +1,5 @@
+2026.12.03, v1.0.1
+
+feature:
+- aea988a ningen: Qwen2.5-Coder-1.5B -> Phi-3.5-mini-instruct
+- aa849e5 ningen: improve verbs
