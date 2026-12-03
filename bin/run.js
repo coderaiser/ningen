@@ -64,17 +64,67 @@ export const run = async (paths, overrides = {}) => {
 };
 
 const MAX_NAME_TOKENS = 16;
+const TEMPERATURE_BY_ATTEMPT = [0, 0.7, 1];
 
-const createGenerateOnce = ({loadSession}) => async ({contextLines, arrowSource, method}) => {
+const METHOD_GUIDANCE = {
+    filter: [
+        'This callback returns true or false to decide whether to keep an item.',
+        'Name it like a predicate, starting with is/has/can/matches.',
+        'Examples: isActive, hasPermission, matchesQuery.',
+    ].join(' '),
+    find: [
+        'This callback returns true or false to locate one item.',
+        'Name it like a predicate, starting with is/has/can/matches.',
+        'Examples: isTarget, matchesId, hasOwner.',
+    ].join(' '),
+    findIndex: [
+        'This callback returns true or false to locate the index of one item.',
+        'Name it like a predicate, starting with is/has/can/matches.',
+        'Examples: isTarget, matchesId.',
+    ].join(' '),
+    some: [
+        'This callback returns true or false, checked against every item.',
+        'Name it like a predicate, starting with is/has/can/matches.',
+        'Examples: isExpired, hasError.',
+    ].join(' '),
+    every: [
+        'This callback returns true or false, checked against every item.',
+        'Name it like a predicate, starting with is/has/can/matches.',
+        'Examples: isValid, isPositive.',
+    ].join(' '),
+    map: [
+        'This callback transforms each item into a new value.',
+        'It is not a predicate: never start with is/has/can/should/will.',
+        'Name it like a transformation. Examples: toLabel, extractId, formatDate, buildRow.',
+    ].join(' '),
+    flatMap: [
+        'This callback transforms each item into zero or more new values.',
+        'It is not a predicate: never start with is/has/can/should/will.',
+        'Name it like a transformation. Examples: expandTags, splitLines.',
+    ].join(' '),
+    forEach: [
+        'This callback performs a side effect for each item; it returns nothing.',
+        'It is not a predicate: never start with is/has/can/should/will.',
+        'Name it like an action. Examples: logEntry, sendNotification, printRow.',
+    ].join(' '),
+};
+
+const createGenerateOnce = ({loadSession}) => async ({contextLines, arrowSource, method, attempt = 0}) => {
     const session = await loadSession();
+    
     const prompt = buildPrompt({
         contextLines,
         arrowSource,
         method,
     });
     
+    const temperature = TEMPERATURE_BY_ATTEMPT[attempt];
+    
+    session.resetChatHistory();
+    
     const reply = await session.prompt(prompt, {
         maxTokens: MAX_NAME_TOKENS,
+        temperature,
     });
     
     const name = reply.trim();
@@ -86,7 +136,10 @@ const createGenerateOnce = ({loadSession}) => async ({contextLines, arrowSource,
 
 const buildPrompt = ({contextLines, arrowSource, method}) => [
     `Name the inline arrow passed to '${method}' below.`,
+    METHOD_GUIDANCE[method],
     `Context: ${contextLines}`,
     `Arrow: ${arrowSource}`,
-    'Reply with the identifier only.',
+    'The verb always comes first, then the noun: write checkPath, never pathCheck.',
+    'Never reuse the arrow own parameter name as the identifier.',
+    'Reply with the identifier only, no punctuation, no explanation.',
 ].join('\n');

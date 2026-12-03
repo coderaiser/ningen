@@ -111,6 +111,7 @@ test('bin/run: the default generateOnce prompts the loaded session and returns i
     
     const loadSession = stub().returns({
         prompt,
+        resetChatHistory: stub(),
     });
     
     await run(['a.js'], {
@@ -125,6 +126,187 @@ test('bin/run: the default generateOnce prompts the loaded session and returns i
         'a.js',
         'const isPositive = (x) => x > 0;\nconst kept = items.filter(isPositive);\n',
     ]);
+    t.end();
+});
+
+test('bin/run: the default generateOnce adds method-specific predicate guidance for filter', async (t) => {
+    const {readFile, writeFile} = createIO(SOURCES);
+    const prompt = stub(() => 'isPositive');
+    
+    const loadSession = stub().returns({
+        prompt,
+        resetChatHistory: stub(),
+    });
+    
+    await run(['a.js'], {
+        fix: true,
+        readFile,
+        writeFile,
+        loadSession,
+        log: stub(),
+    });
+    
+    const [sentPrompt] = prompt.args[0];
+    
+    t.match(sentPrompt, 'predicate');
+    t.end();
+});
+
+test('bin/run: the default generateOnce adds different guidance for map than for filter', async (t) => {
+    const sources = {
+        'a.js': 'const labels = items.map((x) => x.label);\n',
+    };
+    
+    const {readFile, writeFile} = createIO(sources);
+    const prompt = stub(() => 'extractLabel');
+    
+    const loadSession = stub().returns({
+        prompt,
+        resetChatHistory: stub(),
+    });
+    
+    await run(['a.js'], {
+        fix: true,
+        readFile,
+        writeFile,
+        loadSession,
+        log: stub(),
+    });
+    
+    const [sentPrompt] = prompt.args[0];
+    
+    t.match(sentPrompt, 'not a predicate');
+    t.end();
+});
+
+test('bin/run: the default generateOnce tells the model the verb always comes first', async (t) => {
+    const {readFile, writeFile} = createIO(SOURCES);
+    const prompt = stub(() => 'isPositive');
+    
+    const loadSession = stub().returns({
+        prompt,
+        resetChatHistory: stub(),
+    });
+    
+    await run(['a.js'], {
+        fix: true,
+        readFile,
+        writeFile,
+        loadSession,
+        log: stub(),
+    });
+    
+    const [sentPrompt] = prompt.args[0];
+    
+    t.match(sentPrompt, 'The verb always comes first');
+    t.end();
+});
+
+test('bin/run: the default generateOnce raises the temperature on every retry', async (t) => {
+    const {readFile, writeFile} = createIO(SOURCES);
+    const replies = [
+        'x',
+        'x',
+        'isPositive',
+    ];
+    
+    let call = 0;
+    
+    const prompt = stub(() => replies[call++]);
+    
+    const loadSession = stub().returns({
+        prompt,
+        resetChatHistory: stub(),
+    });
+    
+    await run(['a.js'], {
+        fix: true,
+        readFile,
+        writeFile,
+        loadSession,
+        log: stub(),
+    });
+    
+    const temperatures = [];
+    
+    for (const [, options] of prompt.args) {
+        temperatures.push(options.temperature);
+    }
+    
+    const result = temperatures;
+    const expected = [0, 0.7, 1];
+    
+    t.deepEqual(result, expected);
+    t.end();
+});
+
+test('bin/run: the default generateOnce resets the chat history before every prompt call', async (t) => {
+    const {readFile, writeFile} = createIO(SOURCES);
+    const replies = [
+        'x',
+        'x',
+        'isPositive',
+    ];
+    
+    let call = 0;
+    
+    const prompt = stub(() => replies[call++]);
+    const resetChatHistory = stub();
+    
+    const loadSession = stub().returns({
+        prompt,
+        resetChatHistory,
+    });
+    
+    await run(['a.js'], {
+        fix: true,
+        readFile,
+        writeFile,
+        loadSession,
+        log: stub(),
+    });
+    
+    const result = resetChatHistory.callCount;
+    const expected = prompt.callCount;
+    
+    t.equal(result, expected);
+    t.end();
+});
+
+test('bin/run: the default generateOnce resets the chat history before calling prompt, not after', async (t) => {
+    const {readFile, writeFile} = createIO(SOURCES);
+    const order = [];
+    
+    const prompt = stub(() => {
+        order.push('prompt');
+        return 'isPositive';
+    });
+    
+    const resetChatHistory = stub(() => {
+        order.push('resetChatHistory');
+    });
+    
+    const loadSession = stub().returns({
+        prompt,
+        resetChatHistory,
+    });
+    
+    await run(['a.js'], {
+        fix: true,
+        readFile,
+        writeFile,
+        loadSession,
+        log: stub(),
+    });
+    
+    const result = order;
+    
+    const expected = [
+        'resetChatHistory',
+        'prompt',
+    ];
+    
+    t.deepEqual(result, expected);
     t.end();
 });
 

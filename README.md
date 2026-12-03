@@ -25,7 +25,7 @@ const kept = items.filter(isPositive);
 npm i ningen -g
 ```
 
-The first run downloads a small local model (`Qwen2.5-Coder-1.5B-Instruct`, about 1 GB). The download runs once. `ningen` caches the model file for every later run.
+The first run downloads a small local model (`Phi-3.5-mini-instruct`, about 2.4 GB). The download runs once. `ningen` caches the model file for every later run. `ningen` loads the model with a context window of 4096 tokens. A wider window can use several gigabytes of memory on a machine with no GPU.
 
 ## Use
 
@@ -71,7 +71,9 @@ const createIdPidTuple = ({id, pid}) => [id, pid];
 const matches = items.map(createIdPidTuple);
 ```
 
-For every other arrow, `ningen` sends the call's context and the arrow's own source to the local model, and asks for one name. `ningen` checks the proposed name against every name already in scope. When the name is taken, `ningen` asks the model again, up to three times per arrow, before it gives up on that one place.
+For every other arrow, `ningen` sends the call's context and the arrow's own source to the local model, and asks for one name. The prompt names the array method and tells the model what that method's callback returns: `filter`, `find`, `findIndex`, `some`, and `every` each return a boolean, so `ningen` asks for a predicate-style name (`is`, `has`, `can`, `matches`). `map` and `flatMap` can return any value, so `ningen` asks for a transformation name, and tells the model a predicate-style name is also fine when the arrow extracts or computes a boolean. `forEach` returns nothing, so `ningen` asks for an action name.
+
+`ningen` checks the proposed name against every name already in scope, against the arrow's own parameter names, and against the name's own shape: the first word must be a verb. When the model names the noun first (`pathCheck`), `ningen` swaps the verb to the front (`checkPath`) before it checks the name against scope. When a name is taken, or no verb-first form exists, `ningen` asks the model again, with a higher sampling temperature on each attempt, up to three times per arrow, resetting the model's chat history before every attempt. `ningen` gives up on that one place when all three attempts fail.
 
 ## Exit code
 
