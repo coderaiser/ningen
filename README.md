@@ -84,9 +84,10 @@ For every other arrow, `ningen` sends the call's context and the arrow's own sou
 bun i
 npm test
 npm run coverage
+npm run lint
 ```
 
-`npm test` runs the unit tests, then `putout`'s own lint, then `eslint`. `npm run coverage` runs the unit tests under `c8` and checks for 100% coverage on statements, branches, functions, and lines.
+Scripts run through [madrun](https://github.com/coderaiser/madrun), defined in `.madrun.js`. `npm test` runs the unit tests. `npm run lint` runs `putout`. `npm run coverage` runs the unit tests under `c8` and checks for 100% coverage on statements, branches, functions, and lines.
 
 ## License
 
