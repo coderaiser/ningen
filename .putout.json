@@ -5,6 +5,7 @@
     ],
     "rules": {
         "putout": "on",
+        "type-checker": "on",
         "putout/check-replace-code": "off",
         "putout/declare": "off",
         "putout/declare-template-variables": "on",
