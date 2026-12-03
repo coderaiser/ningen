@@ -23,6 +23,8 @@
     "fresh:lint": "madrun fresh:lint",
     "lint:fresh": "madrun lint:fresh",
     "fix:lint": "madrun fix:lint",
+    "lint:ai": "madrun lint:ai",
+    "fix:lint:ai": "madrun fix:lint:ai",
     "test": "madrun test",
     "watch:test": "madrun watch:test",
     "watch:tape": "madrun watch:tape",
@@ -63,6 +65,7 @@
   "dependencies": {
     "@putout/formatter-codeframe": "^10.0.2",
     "fast-glob": "^3.3.3",
+    "just-camel-case": "^6.2.0",
     "node-llama-cpp": "^3.22.4",
     "putout": "^42.27.0",
     "try-to-catch": "^4.1.0"

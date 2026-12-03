@@ -8,7 +8,8 @@ const {argv, exit} = process;
 
 const args = argv.slice(2);
 const fix = args.includes('--fix');
-const paths = args.filter((a) => !a.startsWith('--'));
+const startsWithCheck = (a) => !a.startsWith('--');
+const paths = args.filter(startsWithCheck);
 
 const {readFile, writeFile} = createIO();
 
