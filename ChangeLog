@@ -1,3 +1,8 @@
+2026.12.05, v1.0.11
+
+fix:
+- 7919947 extract-function-from-array-method: avoid naming collisions with closed-over free variables
+
 2026.12.04, v1.0.10
 
 fix:
