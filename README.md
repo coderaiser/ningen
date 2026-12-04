@@ -1,4 +1,13 @@
-# Ningen
+# Ningen[![License][LicenseIMGURL]][LicenseURL] [![NPM version][NPMIMGURL]][NPMURL] [![Build Status][BuildStatusIMGURL]][BuildStatusURL] [![Coverage Status][CoverageIMGURL]][CoverageURL]
+
+[NPMURL]: https://npmjs.org/package/ningen "npm"
+[NPMIMGURL]: https://img.shields.io/npm/v/ningen.svg?style=flat
+[BuildStatusURL]: https://github.com/coderaiser/ningen/actions?query=workflow%3A%22Node+CI%22 "Build Status"
+[BuildStatusIMGURL]: https://github.com/coderaiser/ningen/workflows/Node%20CI/badge.svg
+[LicenseURL]: https://tldrlegal.com/license/mit-license "MIT License"
+[LicenseIMGURL]: https://img.shields.io/badge/license-MIT-317BF9.svg?style=flat
+[CoverageURL]: https://coveralls.io/github/coderaiser/ningen?branch=master
+[CoverageIMGURL]: https://coveralls.io/repos/coderaiser/ningen/badge.svg?branch=master&service=github
 
 **Ningen** (人間, *Japanese “human”*) is AI-powered linter, it
 finds an inline arrow function passed to an array method, asks a local LLM to name it, and extracts it into a named `const`. It runs on your own computer and sends no code to a remote server.
