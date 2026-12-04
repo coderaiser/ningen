@@ -1,3 +1,8 @@
+2026.12.04, v1.0.9
+
+fix:
+- 8638a52 extract-function-from-array-method: avoid duplicate declaration for repeated mechanical names
+
 2026.12.04, v1.0.8
 
 fix:
