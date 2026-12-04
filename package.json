@@ -16,7 +16,9 @@
     "#session": "./lib/model/session.js",
     "#ensure-model": "./lib/model/ensure-model.js",
     "#progress-reporter": "./lib/model/progress-reporter.js",
-    "#plugin": "./lib/plugins/extract-function-from-array-method/index.js"
+    "#plugin": "./lib/plugins/extract-function-from-array-method/index.js",
+    "#cli-run": "./lib/cli/run.js",
+    "#cli-parse-args": "./lib/cli/parse-args.js"
   },
   "scripts": {
     "lint": "madrun lint",
@@ -69,7 +71,8 @@
     "just-camel-case": "^6.2.0",
     "node-llama-cpp": "^3.22.4",
     "putout": "^42.27.0",
-    "try-to-catch": "^4.1.0"
+    "try-to-catch": "^4.1.0",
+    "yargs-parser": "^22.0.0"
   },
   "engines": {
     "node": ">=22"
