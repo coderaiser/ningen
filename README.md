@@ -43,6 +43,19 @@ ningen src --fix
 
 Pass one file, one directory, or several paths. `ningen` walks a directory for every `.js`, `.jsx`, `.ts`, and `.tsx` file inside it, test files included.
 
+Report mode prints its findings through a [putout](https://github.com/coderaiser/putout) formatter. The default is `progress-bar`, already included.
+
+```
+ningen src -f progress-bar
+```
+
+Pick any other [`@putout/formatter-*`](https://github.com/coderaiser/putout/tree/master/packages) package, installing it first:
+
+```
+npm i @putout/formatter-codeframe -D
+ningen src -f codeframe
+```
+
 ## Supported methods
 
 `ningen` looks inside a call to one of these methods:

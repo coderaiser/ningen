@@ -336,7 +336,7 @@ test('bin/run: parses a .ts file as TypeScript', async (t) => {
     t.end();
 });
 
-test('bin/run: report mode logs the codeframe formatter output for a found place', async (t) => {
+test('bin/run: report mode logs the default progress-bar formatter output for a found place', async (t) => {
     const {readFile, writeFile} = createIO(SOURCES);
     const generateOnce = stub().returns({
         name: 'isPositive',
@@ -353,5 +353,49 @@ test('bin/run: report mode logs the codeframe formatter output for a found place
     });
     
     t.calledCount(log, 1);
+    t.end();
+});
+
+test('bin/run: report mode loads the formatter requested with the format option', async (t) => {
+    const {readFile, writeFile} = createIO(SOURCES);
+    const generateOnce = stub().returns({
+        name: 'isPositive',
+    });
+    
+    const log = stub();
+    
+    await run(['a.js'], {
+        fix: false,
+        format: 'dump',
+        readFile,
+        writeFile,
+        generateOnce,
+        log,
+    });
+    
+    t.calledCount(log, 1);
+    t.end();
+});
+
+test('bin/run: report mode exits through exitProcess when the formatter cannot be found', async (t) => {
+    const {readFile, writeFile} = createIO(SOURCES);
+    const generateOnce = stub().returns({
+        name: 'isPositive',
+    });
+    
+    const log = stub();
+    const exitProcess = stub();
+    
+    await run(['a.js'], {
+        fix: false,
+        format: 'totally-made-up-formatter',
+        readFile,
+        writeFile,
+        generateOnce,
+        log,
+        exitProcess,
+    });
+    
+    t.calledWith(exitProcess, [1]);
     t.end();
 });

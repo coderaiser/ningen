@@ -1,4 +1,7 @@
-import codeframeFormatter from '@putout/formatter-codeframe';
+import process from 'node:process';
+import {tryToCatch} from 'try-to-catch';
+import {getFormatter} from '@putout/engine-reporter/formatter';
+import {initReport} from '@putout/engine-reporter/report';
 import {walkFiles} from '#walk-files';
 import {ningen} from '#ningen';
 import {getNamingSession} from '#session';
@@ -6,17 +9,21 @@ import {getNamingSession} from '#session';
 const EXIT_OK = 0;
 const EXIT_FOUND_PLACES = 1;
 
+const DEFAULT_FORMATTER = 'progress-bar';
+
 const TS_EXTENSION = /\.tsx?$/;
 const isTSFile = (file) => TS_EXTENSION.test(file);
 
 export const run = async (paths, overrides = {}) => {
     const {
         fix,
+        format = DEFAULT_FORMATTER,
         readFile,
         writeFile,
         generateOnce,
         loadSession = getNamingSession,
         log = console.log,
+        exitProcess = process.exit,
     } = overrides;
     
     const resolvedGenerateOnce = generateOnce || createGenerateOnce({
@@ -25,40 +32,78 @@ export const run = async (paths, overrides = {}) => {
     
     const files = await walkFiles(paths);
     
+    if (fix)
+        return await runFix(files, {
+            readFile,
+            writeFile,
+            generateOnce: resolvedGenerateOnce,
+        });
+    
+    return await runReport(files, {
+        format,
+        readFile,
+        log,
+        exitProcess,
+        generateOnce: resolvedGenerateOnce,
+    });
+};
+
+const runFix = async (files, {readFile, writeFile, generateOnce}) => {
+    for (const file of files) {
+        const source = readFile(file);
+        const {code} = await ningen(source, {
+            fix: true,
+            generateOnce,
+            isTS: isTSFile(file),
+        });
+        
+        writeFile(file, code);
+    }
+    
+    return EXIT_OK;
+};
+
+const runReport = async (files, {format, readFile, log, exitProcess, generateOnce}) => {
+    const exitOnFormatterError = (a, error) => {
+        log(error.message);
+        exitProcess(1);
+        
+        throw error;
+    };
+    
+    const [error, formatterTuple] = await tryToCatch(getFormatter, format, exitOnFormatterError);
+    
+    if (error)
+        return EXIT_OK;
+    
+    const [formatter, formatterOptions] = formatterTuple;
+    const report = initReport();
+    
     let foundPlaces = false;
     
     for (const [index, file] of files.entries()) {
         const source = readFile(file);
-        const {code, places} = await ningen(source, {
-            fix,
-            generateOnce: resolvedGenerateOnce,
+        const {places} = await ningen(source, {
+            fix: false,
+            generateOnce,
             isTS: isTSFile(file),
         });
         
         if (places.length)
             foundPlaces = true;
         
-        if (fix) {
-            writeFile(file, code);
-            continue;
-        }
-        
-        const output = codeframeFormatter({
+        const output = await report(formatter, {
             name: file,
             source,
             places,
             index,
             count: files.length,
-            filesCount: files.length,
-            errorsCount: places.length,
+            formatterOptions,
         });
         
         if (output)
             log(output);
     }
-    
-    if (fix)
-        return EXIT_OK;
     
     return foundPlaces ? EXIT_FOUND_PLACES : EXIT_OK;
 };

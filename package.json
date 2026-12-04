@@ -63,7 +63,8 @@
     "supertape": "^13.6.2"
   },
   "dependencies": {
-    "@putout/formatter-codeframe": "^10.0.2",
+    "@putout/engine-reporter": "^8.0.8",
+    "@putout/formatter-progress-bar": "^6.0.1",
     "fast-glob": "^3.3.3",
     "just-camel-case": "^6.2.0",
     "node-llama-cpp": "^3.22.4",
