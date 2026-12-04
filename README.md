@@ -1,6 +1,7 @@
-# ningen (人間)
+# Ningen
 
-`ningen` finds an inline arrow function passed to an array method, asks a local LLM to name it, and extracts it into a named `const`. It runs on your own computer and sends no code to a remote server.
+**Ningen** (人間, *Japanese “human”*) is AI-powered linter, it
+finds an inline arrow function passed to an array method, asks a local LLM to name it, and extracts it into a named `const`. It runs on your own computer and sends no code to a remote server.
 
 `ningen` is a [putout](https://github.com/coderaiser/putout) plugin pack.
 
