@@ -1,3 +1,9 @@
+2026.12.04, v1.0.5
+
+feature:
+- 1f663f8 use yargs parser
+- 9743fce formatters: improve support
+
 2026.12.03, v1.0.4
 
 feature:
