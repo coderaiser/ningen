@@ -1,3 +1,9 @@
+2026.12.04, v1.0.10
+
+fix:
+- cb6d154 reporter
+- a6871b6 ningen: reporting
+
 2026.12.04, v1.0.9
 
 fix:
