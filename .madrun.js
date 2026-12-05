@@ -12,7 +12,7 @@ export default {
     'lint:ai': () => 'node bin/ningen .',
     'fix:lint:ai': () => run('lint:ai', '--fix'),
     'test': () => [env, `tape '{lib,bin}/**/*.spec.*'`],
-    'watch:test': async () => await run('watcher', `"${await run('test')}"`),
+    'watch:test': async () => [env, await run('watcher', `"${await cutEnv('test')}"`)],
     'watch:tape': () => 'nodemon -w lib -w bin --exec tape',
     'watch:lint': async () => await run('watcher', await run('lint')),
     'watcher': () => 'nodemon -w lib -w bin --exec',
