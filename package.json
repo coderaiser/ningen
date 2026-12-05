@@ -1,7 +1,7 @@
 {
   "name": "ningen",
   "version": "1.0.13",
-  "description": "A putout plugin pack that names and extracts inline arrow functions passed to array methods, using a local LLM",
+  "description": "🐊Putout-based AI powered reasoning linter",
   "main": "lib/ningen.js",
   "exports": {
     ".": "./lib/ningen.js"
