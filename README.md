@@ -98,17 +98,6 @@ A name must start with a verb, differ from every name in scope, and differ from 
 - `0`: fix mode always. Report mode when it finds nothing.
 - `1`: report mode found at least one place.
 
-## Development
-
-```
-bun i
-npm test
-npm run coverage
-npm run lint
-```
-
-Scripts are defined in `.madrun.js` for [madrun](https://github.com/coderaiser/madrun). `npm run coverage` requires 100% coverage.
-
 ## License
 
 MIT
