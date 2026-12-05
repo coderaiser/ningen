@@ -1,4 +1,8 @@
-import {run} from 'madrun';
+import {run, cutEnv} from 'madrun';
+
+const env = {
+    PUTOUT_INSTRUMENT: 1,
+};
 
 export default {
     'lint': () => 'putout .',
@@ -7,11 +11,11 @@ export default {
     'fix:lint': () => run('lint', '--fix'),
     'lint:ai': () => 'node bin/ningen .',
     'fix:lint:ai': () => run('lint:ai', '--fix'),
-    'test': () => `tape '{lib,bin}/**/*.spec.*'`,
+    'test': () => [env, `tape '{lib,bin}/**/*.spec.*'`],
     'watch:test': async () => await run('watcher', `"${await run('test')}"`),
     'watch:tape': () => 'nodemon -w lib -w bin --exec tape',
     'watch:lint': async () => await run('watcher', await run('lint')),
     'watcher': () => 'nodemon -w lib -w bin --exec',
-    'coverage': async () => `c8 ${await run('test')}`,
+    'coverage': async () => [env, `c8 ${await cutEnv('test')}`],
     'report': () => 'c8 report --reporter=lcov',
 };
