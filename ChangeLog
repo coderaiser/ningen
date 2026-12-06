@@ -1,3 +1,9 @@
+2026.12.06, v1.0.16
+
+feature:
+- 338b539 ningen: run: console.log -> process.stdout.write
+- 227db7c run: move out plugins specific code to a plugin
+
 2026.12.05, v1.0.15
 
 feature:
