@@ -5,7 +5,12 @@ import process from 'node:process';
 import {run} from '#cli-run';
 import {parseArgs} from '#cli-parse-args';
 
-const {argv, exit} = process;
+const {
+    argv,
+    exit,
+    stdout,
+} = process;
+const write = stdout.write.bind(stdout);
 
 const args = argv.slice(2);
 const {
@@ -21,6 +26,7 @@ const code = await run(paths, {
     format,
     readFile,
     writeFile,
+    log: write,
 });
 
 exit(code);
