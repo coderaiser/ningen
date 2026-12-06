@@ -10,6 +10,7 @@ const {
     exit,
     stdout,
 } = process;
+
 const write = stdout.write.bind(stdout);
 
 const args = argv.slice(2);
