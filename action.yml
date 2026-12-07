@@ -1,0 +1,38 @@
+name: Ningen
+description: 🐊Putout-based AI powered reasoning linter
+inputs:
+  run:
+    required: false
+    default: "1"
+    description: Run ningen
+  fix:
+    required: false
+    default: "1"
+    description: Fix found places
+  paths:
+    required: false
+    default: "."
+    description: Paths to lint
+runs:
+  using: composite
+  steps:
+    - name: Install Bun
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: latest
+    - name: Cache model
+      uses: actions/cache@v6
+      with:
+        path: ~/.node-llama-cpp/models
+        key: ningen-model
+    - shell: bash
+      run: |
+        echo "::group::Install"
+        bun i ningen -g --no-save
+        echo "::endgroup::"
+    - if: inputs.run == '1' && inputs.fix != '0'
+      shell: bash
+      run: ningen ${{ inputs.paths }} --fix
+    - if: inputs.run == '1' && inputs.fix == '0'
+      shell: bash
+      run: ningen ${{ inputs.paths }}

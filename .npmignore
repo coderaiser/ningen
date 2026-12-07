@@ -4,6 +4,9 @@
 *.lock
 
 .*
+.github
+
+action.yml
 
 test
 fixture

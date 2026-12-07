@@ -1,8 +1,15 @@
 import {run, cutEnv} from 'madrun';
+import info from './package.json' with {
+    type: 'json',
+};
 
 const env = {
     PUTOUT_INSTRUMENT: 1,
 };
+
+const parseVersion = (a) => a
+    .split('.')
+    .at(0);
 
 export default {
     'lint': () => 'putout .',
@@ -18,4 +25,8 @@ export default {
     'watcher': () => 'nodemon -w lib -w bin --exec',
     'coverage': async () => [env, `c8 ${await cutEnv('test')}`],
     'report': () => 'c8 report --reporter=lcov',
+    'wisdom:done': () => {
+        const version = parseVersion(info.version);
+        return `git tag -f v${version} && git push origin v${version} -f`;
+    },
 };
