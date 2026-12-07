@@ -1,3 +1,8 @@
+2026.12.07, v1.0.18
+
+fix:
+- a2d6e98 ningen: path defaults to "."
+
 2026.12.07, v1.0.17
 
 feature:
