@@ -31,6 +31,33 @@ Report mode prints every place `ningen` finds and changes no file. Fix mode rewr
 
 Pass files or directories: `ningen` walks every `.js`, `.jsx`, `.ts`, and `.tsx` file. Report mode prints through a [putout formatter](https://github.com/coderaiser/putout/tree/master/packages): `progress-bar` by default, or any installed `@putout/formatter-*` with `-f`.
 
+## GitHub Action
+
+Run `ningen` in CI without installing it yourself:
+
+```yml
+- name: Lint AI
+  uses: coderaiser/ningen@v1
+```
+
+The action installs [Bun](https://bun.sh), caches the downloaded model under `~/.node-llama-cpp/models` so it is not re-fetched on every run, then runs `ningen`.
+
+| Input | Default | Meaning |
+|---|---|---|
+| `run` | `1` | set to `0`/empty to skip running `ningen` |
+| `fix` | `1` | fix is on by default; set to `0` to only report, not rewrite files |
+| `paths` | `.` | files or directories to lint |
+
+```yml
+- name: Lint AI
+  uses: coderaiser/ningen@v1
+  with:
+    paths: src
+    fix: "0"
+```
+
+`v1` always points at the latest `1.x.x` release.
+
 ## Rules
 
 ### Extract function from array method
