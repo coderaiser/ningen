@@ -1,6 +1,6 @@
 {
   "name": "ningen",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "description": "🐊Putout-based AI powered reasoning linter",
   "main": "lib/ningen.js",
   "exports": {
@@ -33,7 +33,8 @@
     "watch:lint": "madrun watch:lint",
     "watcher": "madrun watcher",
     "coverage": "madrun coverage",
-    "report": "madrun report"
+    "report": "madrun report",
+    "wisdom:done": "madrun wisdom:done"
   },
   "repository": {
     "type": "git",
