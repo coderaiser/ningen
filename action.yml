@@ -11,7 +11,7 @@ inputs:
     description: Fix found places
   paths:
     required: false
-    default: "."
+    default: .
     description: Paths to lint
 runs:
   using: composite
