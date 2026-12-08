@@ -1,3 +1,8 @@
+2026.12.08, v1.0.19
+
+fix:
+- cae5dc0 ningen: extract-function-from-array-method: couple names
+
 2026.12.07, v1.0.18
 
 fix:
