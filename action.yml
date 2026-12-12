@@ -20,8 +20,9 @@ runs:
       uses: oven-sh/setup-bun@v2
       with:
         bun-version: latest
-    - name: Cache model
-      uses: actions/cache@v6
+    - name: Restore model
+      id: model
+      uses: actions/cache/restore@v6
       with:
         path: ~/.node-llama-cpp/models
         key: ningen-model
@@ -36,3 +37,17 @@ runs:
     - if: inputs.run == '1' && inputs.fix == '0'
       shell: bash
       run: ningen ${{ inputs.paths }}
+    - name: Check model
+      id: model-check
+      if: always() && steps.model.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        if ls ~/.node-llama-cpp/models/*.gguf > /dev/null 2>&1; then
+          echo "exists=true" >> "$GITHUB_OUTPUT"
+        fi
+    - name: Save model
+      if: always() && steps.model-check.outputs.exists == 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.node-llama-cpp/models
+        key: ningen-model
