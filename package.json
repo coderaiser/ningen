@@ -17,6 +17,7 @@
     "#ensure-model": "./lib/model/ensure-model.js",
     "#progress-reporter": "./lib/model/progress-reporter.js",
     "#plugin": "./lib/plugins/extract-function-from-array-method/index.js",
+    "#chain-plugin": "./lib/plugins/extract-chain-from-template-literal/index.js",
     "#cli-run": "./lib/cli/run.js",
     "#cli-parse-args": "./lib/cli/parse-args.js"
   },
@@ -48,7 +49,8 @@
     "naming",
     "refactor",
     "arrow-function",
-    "array-method"
+    "array-method",
+    "template-literal"
   ],
   "author": "coderaiser <mnemonic.enemy@gmail.com> (http://coderaiser.github.io/)",
   "bugs": {

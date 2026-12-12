@@ -9,8 +9,7 @@
 [CoverageURL]: https://coveralls.io/github/coderaiser/ningen?branch=master
 [CoverageIMGURL]: https://coveralls.io/repos/coderaiser/ningen/badge.svg?branch=master&service=github
 
-**Ningen** (人間, *Japanese “human”*) is🐊[**Putout**](https://github.com/coderaiser/putout)-based AI-powered reasoning linter, it
-finds an inline arrow function passed to an array method, asks a local LLM to name it, and extracts it into a named `const`. It runs on your own computer and sends no code to a remote server.
+**Ningen** (人間, *Japanese “human”*) is🐊[**Putout**](https://github.com/coderaiser/putout)-based AI-powered reasoning linter. It runs a set of independent rules, each looking for its own kind of inline expression — an arrow function passed to an array method, a chained call inlined in a template literal — asks a local LLM to name what it finds, and extracts it into a named `const`. It runs on your own computer and sends no code to a remote server.
 
 ## Install
 
@@ -110,15 +109,60 @@ const [previous] = prev.filter(not(isSpace));
 
 No call to the model. Works for `filter`, `find`, `findIndex`, `some`, and `every`, with a plain function name. `isSpace` also receives the index and the array, as with `filter(isSpace)`. [`@putout/plugin-declare`](https://github.com/coderaiser/putout/tree/master/packages/plugin-declare) declares `not`.
 
+### Extract chain from template literal
+
+#### 📛 Example of incorrect code
+
+```js
+const parentPath = `/${segments
+    .slice(0, -1)
+    .join('/')}`;
+```
+
+#### 🍏 Example of correct code
+
+```js
+const dir = segments
+    .slice(0, -1)
+    .join('/');
+const parentPath = `/${dir}`;
+```
+
+Triggers on a template literal with exactly one `${}` expression, when that expression is a chain of two or more calls (`a.b().c()`). The local model names the extracted value; a short, concrete noun works best (`dir`, `baseName`, `query`), never a predicate.
+
+```js
+// 📛 before
+const url = `${base.trim().toLowerCase()}/api`;
+
+// 🍏 after
+const normalizedBase = base
+    .trim()
+    .toLowerCase();
+const url = `${normalizedBase}/api`;
+```
+
+A single `.method()` call is left alone — only a chain of two or more is extracted:
+
+```js
+// not touched, the chain is too shallow
+const label = `${name.trim()}`;
+```
+
+This rule runs independently of the other rules above: it has its own extraction, its own prompt, and its own name bookkeeping, so it never reuses or collides with a name chosen for an extracted array-method callback in the same file.
+
 ## Supported methods
 
-`filter`, `map`, `find`, `findIndex`, `some`, `every`, `flatMap`, `forEach`.
+Methods supported by the array-method rules above: `filter`, `map`, `find`, `findIndex`, `some`, `every`, `flatMap`, `forEach`.
 
 ## How ningen names an arrow
 
 `ningen` tries the two mechanical rules first. For every other arrow it sends the call's context and the arrow's source to the model. The prompt tells the model what the method returns: a predicate-style name (`is`, `has`, `can`) for `filter`, `find`, `findIndex`, `some`, and `every`; a transformation name for `map` and `flatMap`; an action name for `forEach`.
 
 A name must start with a verb, differ from every name in scope, and differ from the arrow's parameters. `ningen` swaps a noun-first name (`pathCheck`) to verb-first (`checkPath`). When a name is rejected, `ningen` asks again with a higher temperature and a clean chat history, up to ten times, then skips that place.
+
+## How ningen names a chain
+
+For the template-literal chain rule, `ningen` sends the enclosing statement and the chain's source to the model, and asks for a short noun describing the resulting value, never a predicate. A name that collides with a binding already in scope, or with a name chosen earlier in the same run, is rejected and retried up to the retry budget; a place that keeps losing is left inlined rather than forced into a name.
 
 ## Exit code
 
