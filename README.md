@@ -9,7 +9,7 @@
 [CoverageURL]: https://coveralls.io/github/coderaiser/ningen?branch=master
 [CoverageIMGURL]: https://coveralls.io/repos/coderaiser/ningen/badge.svg?branch=master&service=github
 
-**Ningen** (人間, *Japanese “human”*) is🐊[**Putout**](https://github.com/coderaiser/putout)-based AI-powered reasoning linter. It runs a set of independent rules, each looking for its own kind of inline expression — an arrow function passed to an array method, a chained call inlined in a template literal — asks a local LLM to name what it finds, and extracts it into a named `const`. It runs on your own computer and sends no code to a remote server.
+**Ningen** (人間, *Japanese “human”*) is 🐊[**Putout**](https://github.com/coderaiser/putout)-based AI-powered reasoning linter. It runs a set of independent rules, each looking for its own kind of inline expression — an arrow function passed to an array method, a chained call inlined in a template literal — asks a local LLM to name what it finds, and extracts it into a named `const`. It runs on your own computer and sends no code to a remote server.
 
 ## Install
 
