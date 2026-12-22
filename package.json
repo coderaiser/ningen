@@ -75,6 +75,7 @@
     "just-camel-case": "^6.2.0",
     "node-llama-cpp": "^3.22.4",
     "putout": "^42.27.0",
+    "stdout-update": "4.0.1",
     "try-to-catch": "^4.1.0",
     "yargs-parser": "^22.0.0"
   },
