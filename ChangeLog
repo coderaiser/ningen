@@ -1,3 +1,8 @@
+2026.12.22, v1.1.5
+
+fix:
+- a7b990e crash of stdour update (keindev/stdout-update#1161)
+
 2026.12.15, v1.1.4
 
 fix:
