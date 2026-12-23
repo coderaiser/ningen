@@ -19,6 +19,7 @@
     "#plugin": "./lib/plugins/extract-function-from-array-method/index.js",
     "#chain-plugin": "./lib/plugins/extract-chain-from-template-literal/index.js",
     "#type-checker-plugin": "./lib/plugins/extract-function-from-type-checker/index.js",
+    "#style": "./lib/style/index.js",
     "#cli-run": "./lib/cli/run.js",
     "#cli-parse-args": "./lib/cli/parse-args.js"
   },

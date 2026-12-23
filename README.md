@@ -200,6 +200,10 @@ For `replace` and `replaceAll` the function is the second argument.
 
 A name must start with a verb, differ from every name in scope, and differ from the arrow's parameters. `ningen` swaps a noun-first name (`pathCheck`) to verb-first (`checkPath`). When a name is rejected, `ningen` asks again with a higher temperature and a clean chat history, up to ten times, then skips that place. When the name is taken, the next prompt says which one.
 
+## Names in the style of the project
+
+`ningen` collects short named arrows like `const isString = (a) => typeof a === 'string'` from all files it lints. When there are at least three of them, the most similar ones are shown to the model, so it answers with names in the same style.
+
 ## How ningen names a chain
 
 For the template-literal chain rule, `ningen` sends the enclosing statement and the chain's source to the model, and asks for a short noun describing the resulting value, never a predicate. A name that collides with a binding already in scope, or with a name chosen earlier in the same run, is rejected and retried up to the retry budget; a place that keeps losing is left inlined rather than forced into a name.
@@ -211,6 +215,8 @@ Run the real model on code of `ningen` and `putout` and count the names that are
 ```sh
 bun run eval
 ```
+
+With examples of names taken from `putout` (never from the file of the case) the model is asked the same way as on a real project.
 
 The cases are in [`lib/eval/cases.js`](lib/eval/cases.js) and [`lib/eval/putout.js`](lib/eval/putout.js), each one has a fixture with one inline arrow and a list of accepted names.
 
