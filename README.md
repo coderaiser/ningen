@@ -206,13 +206,13 @@ For the template-literal chain rule, `ningen` sends the enclosing statement and 
 
 ## Eval
 
-Run the real model on code of `ningen` itself and count the names that are accepted:
+Run the real model on code of `ningen` and `putout` and count the names that are accepted:
 
 ```sh
 bun run eval
 ```
 
-The cases are in [`lib/eval/cases.js`](lib/eval/cases.js), each one has a fixture with one inline arrow and a list of accepted names.
+The cases are in [`lib/eval/cases.js`](lib/eval/cases.js) and [`lib/eval/putout.js`](lib/eval/putout.js), each one has a fixture with one inline arrow and a list of accepted names.
 
 ## Exit code
 

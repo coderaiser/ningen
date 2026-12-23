@@ -12,7 +12,7 @@ const parseVersion = (a) => a
     .at(0);
 
 export default {
-    'eval': () => 'node bin/eval.js',
+    'eval': () => 'node lib/eval/main.js',
     'lint': () => 'putout .',
     'fresh:lint': () => run('lint', '--fresh'),
     'lint:fresh': () => run('lint', '--fresh'),
