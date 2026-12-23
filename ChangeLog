@@ -1,3 +1,10 @@
+2026.12.23, v1.3.2
+
+feature:
+- d941c4b ningen: name arrows in the style of the linted project
+- 9a83f6d eval: improve
+- 258f4e7 eval: add
+
 2026.12.23, v1.3.1
 
 feature:
