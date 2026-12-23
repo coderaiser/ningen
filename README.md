@@ -76,6 +76,18 @@ const kept = items.filter(isPositive);
 
 The local model names the function.
 
+```js
+// 📛 before
+const total = prices.reduce((sum, price) => sum + price, 0);
+users.sort((a, b) => a.age - b.age);
+
+// 🍏 after
+const addPrice = (sum, price) => sum + price;
+const compareAges = (a, b) => a.age - b.age;
+const total = prices.reduce(addPrice, 0);
+users.sort(compareAges);
+```
+
 ### Extract tuple from array method
 
 #### 📛 Example of incorrect code
@@ -175,13 +187,15 @@ Every arrow written inside a [`createTypeChecker`](https://github.com/coderaiser
 
 ## Supported methods
 
-Methods supported by the array-method rules above: `filter`, `map`, `find`, `findIndex`, `some`, `every`, `flatMap`, `forEach`.
+Methods supported by the array-method rules above: `filter`, `map`, `find`, `findIndex`, `some`, `every`, `flatMap`, `forEach`, `reduce`, `sort`, `toSorted`, `replace`, `replaceAll`.
+
+For `replace` and `replaceAll` the function is the second argument.
 
 ## How ningen names an arrow
 
-`ningen` tries the two mechanical rules first. For every other arrow it sends the call's context and the arrow's source to the model. The prompt tells the model what the method returns: a predicate-style name (`is`, `has`, `can`) for `filter`, `find`, `findIndex`, `some`, and `every`; a transformation name for `map` and `flatMap`; an action name for `forEach`.
+`ningen` tries the two mechanical rules first. For every other arrow it sends the call's context and the arrow's source to the model. The prompt tells the model what the method returns: a predicate-style name (`is`, `has`, `can`) for `filter`, `find`, `findIndex`, `some`, and `every`; a transformation name for `map` and `flatMap`; an action name for `forEach`; a name of the combination for `reduce`; `compare…` for `sort` and `toSorted`; a name of the replacement for `replace` and `replaceAll`.
 
-A name must start with a verb, differ from every name in scope, and differ from the arrow's parameters. `ningen` swaps a noun-first name (`pathCheck`) to verb-first (`checkPath`). When a name is rejected, `ningen` asks again with a higher temperature and a clean chat history, up to ten times, then skips that place.
+A name must start with a verb, differ from every name in scope, and differ from the arrow's parameters. `ningen` swaps a noun-first name (`pathCheck`) to verb-first (`checkPath`). When a name is rejected, `ningen` asks again with a higher temperature and a clean chat history, up to ten times, then skips that place. When the name is taken, the next prompt says which one.
 
 ## How ningen names a chain
 
