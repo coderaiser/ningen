@@ -5,6 +5,7 @@
 .*.swp
 .idea
 .nyc_output
+.ningen-trace.jsonl
 
 package-lock.json
 

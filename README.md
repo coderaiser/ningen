@@ -28,6 +28,9 @@ ningen src --fix
 
 Report mode prints every place `ningen` finds and changes no file. Fix mode rewrites files in place.
 
+`--trace` writes `.ningen-trace.jsonl`: a JSON line for every name, with the code, the prompts, the replies and
+why a reply is rejected.
+
 Pass files or directories: `ningen` walks every `.js`, `.jsx`, `.ts`, and `.tsx` file. Report mode prints through a [putout formatter](https://github.com/coderaiser/putout/tree/master/packages): `progress-bar` by default, or any installed `@putout/formatter-*` with `-f`.
 
 ## GitHub Action
