@@ -204,6 +204,16 @@ A name must start with a verb, differ from every name in scope, and differ from 
 
 For the template-literal chain rule, `ningen` sends the enclosing statement and the chain's source to the model, and asks for a short noun describing the resulting value, never a predicate. A name that collides with a binding already in scope, or with a name chosen earlier in the same run, is rejected and retried up to the retry budget; a place that keeps losing is left inlined rather than forced into a name.
 
+## Eval
+
+Run the real model on code of `ningen` itself and count the names that are accepted:
+
+```sh
+bun run eval
+```
+
+The cases are in [`lib/eval/cases.js`](lib/eval/cases.js), each one has a fixture with one inline arrow and a list of accepted names.
+
 ## Exit code
 
 - `0`: fix mode always. Report mode when it finds nothing.

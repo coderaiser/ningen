@@ -23,6 +23,7 @@
     "#cli-parse-args": "./lib/cli/parse-args.js"
   },
   "scripts": {
+    "eval": "madrun eval",
     "lint": "madrun lint",
     "fresh:lint": "madrun fresh:lint",
     "lint:fresh": "madrun lint:fresh",

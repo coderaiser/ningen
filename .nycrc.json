@@ -8,6 +8,7 @@
         "**/fixture/**",
         ".*.*",
         "bin/ningen.js",
+        "bin/eval.js",
         "test",
         "example",
         "coverage"
