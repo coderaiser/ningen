@@ -150,6 +150,29 @@ const label = `${name.trim()}`;
 
 This rule runs independently of the other rules above: it has its own extraction, its own prompt, and its own name bookkeeping, so it never reuses or collides with a name chosen for an extracted array-method callback in the same file.
 
+### Extract function from type checker
+
+#### 📛 Example of incorrect code
+
+```js
+const isMethod = createTypeChecker([
+    '-: -> !CallExpression',
+    ['+: node.callee.property', ({name}) => METHODS.has(name)],
+]);
+```
+
+#### 🍏 Example of correct code
+
+```js
+const isKnownMethod = ({name}) => METHODS.has(name);
+const isMethod = createTypeChecker([
+    '-: -> !CallExpression',
+    ['+: node.callee.property', isKnownMethod],
+]);
+```
+
+Every arrow written inside a [`createTypeChecker`](https://github.com/coderaiser/putout/tree/master/packages/operator-type-checker) list moves to a `const` placed before the statement, so it keeps access to outer variables. The local model names it like a predicate.
+
 ## Supported methods
 
 Methods supported by the array-method rules above: `filter`, `map`, `find`, `findIndex`, `some`, `every`, `flatMap`, `forEach`.
