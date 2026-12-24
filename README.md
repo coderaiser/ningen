@@ -84,6 +84,7 @@ The local model names the function. Some shapes give the name with no call to th
 | `map(({value}) => value)` | `getValue` |
 | `map((a) => a.rule)` | `getRule` |
 | `filter((x) => x > 0)` | `isPositive` |
+| `some((x) => x > min && x < max)` | `isBetween` |
 | `filter((a) => typeof a === 'string')` | `isString` |
 | `sort((a, b) => a.age - b.age)` | `compareAge` |
 | `reduce((sum, price) => sum + price)` | `addPrice` |
