@@ -1,3 +1,8 @@
+2026.12.24, v1.5.0
+
+feature:
+- 1549e83 ningen: names: isBetween for a range check
+
 2026.12.24, v1.4.0
 
 feature:

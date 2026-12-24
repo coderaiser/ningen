@@ -1,6 +1,6 @@
 {
   "name": "ningen",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "🐊Putout-based AI powered reasoning linter",
   "main": "lib/ningen.js",
   "exports": {
