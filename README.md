@@ -77,7 +77,16 @@ const isPositive = (x) => x > 0;
 const kept = items.filter(isPositive);
 ```
 
-The local model names the function.
+The local model names the function. Some shapes give the name with no call to the model:
+
+| Arrow | Name |
+|---|---|
+| `map(({value}) => value)` | `getValue` |
+| `map((a) => a.rule)` | `getRule` |
+| `filter((x) => x > 0)` | `isPositive` |
+| `filter((a) => typeof a === 'string')` | `isString` |
+| `sort((a, b) => a.age - b.age)` | `compareAge` |
+| `reduce((sum, price) => sum + price)` | `addPrice` |
 
 ```js
 // 📛 before
@@ -86,9 +95,9 @@ users.sort((a, b) => a.age - b.age);
 
 // 🍏 after
 const addPrice = (sum, price) => sum + price;
-const compareAges = (a, b) => a.age - b.age;
+const compareAge = (a, b) => a.age - b.age;
 const total = prices.reduce(addPrice, 0);
-users.sort(compareAges);
+users.sort(compareAge);
 ```
 
 ### Extract tuple from array method
