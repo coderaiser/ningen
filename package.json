@@ -21,6 +21,7 @@
     "#type-checker-plugin": "./lib/plugins/extract-function-from-type-checker/index.js",
     "#style": "./lib/style/index.js",
     "#kind": "./lib/kind.js",
+    "#typed": "./lib/typed.js",
     "#simple": "./lib/simple.js",
     "#shots": "./lib/style/shots.js",
     "#cli-run": "./lib/cli/run.js",

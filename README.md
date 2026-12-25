@@ -101,6 +101,8 @@ const total = prices.reduce(addPrice, 0);
 users.sort(compareAge);
 ```
 
+In TypeScript files an arrow stays in place when a parameter has no type, or when the arrow reads a local variable: a named function cannot infer these types.
+
 ### Extract tuple from array method
 
 #### 📛 Example of incorrect code
