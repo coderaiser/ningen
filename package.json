@@ -76,6 +76,7 @@
     "supertape": "^13.6.2"
   },
   "dependencies": {
+    "@putout/cli-keypress": "^4.0.0",
     "@putout/engine-reporter": "^8.0.8",
     "@putout/formatter-progress-bar": "^6.0.1",
     "@putout/plugin-declare": "^8.6.0",

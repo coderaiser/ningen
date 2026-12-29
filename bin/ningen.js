@@ -6,6 +6,7 @@ import {
     writeFileSync,
 } from 'node:fs';
 import process from 'node:process';
+import {keypress} from '@putout/cli-keypress';
 import {run} from '#cli-run';
 import {parseArgs} from '#cli-parse-args';
 
@@ -26,6 +27,7 @@ const {
 } = parseArgs(args);
 
 const {readFile, writeFile} = createIO();
+const {isStop} = keypress();
 
 const writeTrace = trace ? createTraceWriter('.ningen-trace.jsonl') : null;
 
@@ -36,6 +38,7 @@ const code = await run(paths, {
     writeFile,
     log: write,
     writeTrace,
+    isStop,
 });
 
 exit(code);
