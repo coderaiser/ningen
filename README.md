@@ -35,8 +35,8 @@ Pass files or directories: `ningen` walks every `.js`, `.jsx`, `.ts`, and `.tsx`
 
 ## Ignore
 
-To exclude files and directories, add `.ningen.json` to the directory you run `ningen` from.
-Patterns work the same way as in `.gitignore`:
+To exclude files and directories, add `.ningen.json` to the project or to any directory inside it.
+Patterns are relative to the directory of the config and work the same way as in `.gitignore`:
 
 ```json
 {
