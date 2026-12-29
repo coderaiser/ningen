@@ -33,6 +33,20 @@ why a reply is rejected.
 
 Pass files or directories: `ningen` walks every `.js`, `.jsx`, `.ts`, and `.tsx` file. Report mode prints through a [putout formatter](https://github.com/coderaiser/putout/tree/master/packages): `progress-bar` by default, or any installed `@putout/formatter-*` with `-f`.
 
+## Ignore
+
+To exclude files and directories, add `.ningen.json` to the directory you run `ningen` from.
+Patterns work the same way as in `.gitignore`:
+
+```json
+{
+    "ignore": [
+        "lib/legacy",
+        "*.spec.ts"
+    ]
+}
+```
+
 ## GitHub Action
 
 Run `ningen` in CI without installing it yourself:

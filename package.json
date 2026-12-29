@@ -25,7 +25,8 @@
     "#simple": "./lib/simple.js",
     "#shots": "./lib/style/shots.js",
     "#cli-run": "./lib/cli/run.js",
-    "#cli-parse-args": "./lib/cli/parse-args.js"
+    "#cli-parse-args": "./lib/cli/parse-args.js",
+    "#cli-read-config": "./lib/cli/read-config.js"
   },
   "scripts": {
     "eval": "madrun eval",
@@ -81,6 +82,7 @@
     "@putout/formatter-progress-bar": "^6.0.1",
     "@putout/plugin-declare": "^8.6.0",
     "fast-glob": "^3.3.3",
+    "ignore": "^7",
     "just-camel-case": "^6.2.0",
     "node-llama-cpp": "^3.22.4",
     "putout": "^42.27.0",

@@ -9,6 +9,7 @@ import process from 'node:process';
 import {keypress} from '@putout/cli-keypress';
 import {run} from '#cli-run';
 import {parseArgs} from '#cli-parse-args';
+import {readConfig} from '#cli-read-config';
 
 const {
     argv,
@@ -28,6 +29,7 @@ const {
 
 const {readFile, writeFile} = createIO();
 const {isStop} = keypress();
+const {ignore} = readConfig(process.cwd());
 
 const writeTrace = trace ? createTraceWriter('.ningen-trace.jsonl') : null;
 
@@ -39,6 +41,7 @@ const code = await run(paths, {
     log: write,
     writeTrace,
     isStop,
+    ignore,
 });
 
 exit(code);
