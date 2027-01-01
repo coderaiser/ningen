@@ -212,7 +212,7 @@ const isMethod = createTypeChecker([
 ]);
 ```
 
-Every arrow written inside a [`createTypeChecker`](https://github.com/coderaiser/putout/tree/master/packages/operator-type-checker) list moves to a `const` placed before the statement, so it keeps access to outer variables. The local model names it like a predicate.
+Every arrow written inside a [`createTypeChecker`](https://github.com/coderaiser/putout/tree/master/packages/operator-type-checker) or [`createChecker`](https://github.com/coderaiser/happy-checker#readme) ([`happy-checker`](https://github.com/coderaiser/happy-checker)) list moves to a `const` placed before the statement, so it keeps access to outer variables. The local model names it like a predicate.
 
 ## Supported methods
 
