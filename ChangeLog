@@ -1,3 +1,8 @@
+2027.01.01, v1.9.0
+
+feature:
+- 8c28d1b ningen: extract-function-from-type-checker: add support of happy-checker
+
 2026.12.29, v1.8.1
 
 fix:
